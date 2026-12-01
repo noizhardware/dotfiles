@@ -1,0 +1,66 @@
+// Documentation at https://www.sublimetext.com/docs/themes.html
+{
+	"variables":
+	{
+		"safetyOrange" : "#ff7900",
+		"safetyOrangeMuted" : "#cf6302",
+		"greyLight" : "#515151",
+		"greyDark" : "#2d2d2d",
+	},
+
+	"rules":
+	[
+
+		// active tab color 2026g07-1409 works!
+		{
+			"class": "tab_control",
+			"attributes": ["selected"],
+			// "tint_modifier": "var(safetyOrangeMuted)",
+			"tint_modifier": "var(greyLight)",
+		},
+
+		// active tab TEXT color 2026g07-2149 works!
+		{
+			"class": "tab_label",
+			"parents": [{"class": "tab_control", "attributes": ["selected"]}],
+			"fg": "white"
+		},
+
+		{
+			"id": "tabset_control",
+		"class": "tabset_control",
+		// "layer0.texture": "Theme - Default/tabset.png",
+		"layer0.inner_margin": [1, 2],
+		"layer0.opacity": 1.0,
+		// "tab_width": 30,
+		"tab_min_width": 20,
+		// "tab_max_width": 30,
+		"tab_overlap": 20,
+		"content_margin": [0,2,0,2],
+		///"content_margin": [3, 4, 3, 3], "tab_overlap": 20, ///"tab_overlap": 17, "tab_width": 50, "tab_min_width": 40, "tab_height": 28 }, { "id": "tab_control", "class": "tab_control", "layer0.texture": "Theme - Default/tab_normal.png", "layer0.inner_margin": [18, 4], "layer0.opacity": 1.0, "layer1.texture": "Theme - Default/tab_selected.png", "layer1.inner_margin": [18, 4], "layer1.opacity": { "target": 0.0, "speed": 6.0, "interpolation": "smoothstep" }, //"layer2.texture": "Theme - Default/tab_glow.png", //"layer2.inner_margin": [18, 4], //"layer2.opacity": { "target": 0.0, "speed": 4.0, "interpolation": "smoothstep" }, "content_margin": [14, 0, 0, 0], ///"content_margin": [20, 4, 13, 4], "hit_test_level": 0.5 },
+
+
+		},
+
+		// - Dirty tab TEXT color 2026g07-2127 working
+		{
+			"class": "tab_label",
+			"parents": [{"class": "tab_control", "attributes": ["dirty"]}],
+			"fg": "var(safetyOrange)",
+		},
+
+		// dirty tab color 2026g07-2202 works!
+		// 2026g07-2204 deactivated cuz I don't need it now, but it's working!
+		// {
+		// 	"class": "tab_control",
+		// 	"attributes": ["dirty"],
+		// 	"tint_modifier": "var(greyDark)",
+		// },
+		// {
+		// 	"class": "tab_control",
+		// 	"attributes": ["dirty", "!selected"],
+		// 	"layer1.opacity": 1.0,
+		// },
+	]
+
+}

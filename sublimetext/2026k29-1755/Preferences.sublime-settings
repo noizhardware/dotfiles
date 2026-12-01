@@ -1,0 +1,50 @@
+// Settings in here override those in "Default/Preferences.sublime-settings",
+// and are overridden in turn by syntax-specific settings.
+{
+	"variables":
+	{
+		"safetyOrange" : "#ff7900",
+	},
+	"word_wrap": "true",
+	"theme": "Adaptive.sublime-theme",
+	"color_scheme": "Packages/User/base16-eightiesBAO.tmTheme",
+	"font_size": 12,
+	"ignored_packages":
+	[
+		"Vintage",
+	],
+	"index_files": false,
+	
+	// "caret_style": "smooth",
+	"caret_style": "smooth", // "smooth", "phase", "blink" and "solid"
+	"caret_blink_interval": 0.85, // 0 = use default OS settings
+	
+	"always_show_minimap_viewport": true,
+
+	"highlight_modified_tabs": false, // turns off default blue bar on dirty tabs
+
+
+	"accent_tint_modifier": "var(safetyOrange)",
+	"show_tab_close_buttons": false,
+	"hide_new_tab_button": true,
+	//"enable_tab_scrolling": false,
+	"enable_tab_scrolling": true,
+
+	// deleted .lib from exclusions 2026b11-1145
+	// deleted .exe from exclusions 2026b12-2220
+	"file_exclude_patterns": ["*.pyc", "*.pyo", "*.dll", "*.obj","*.o", "*.a", "*.so", "*.dylib", "*.ncb", "*.sdf", "*.suo", "*.pdb", "*.idb", ".DS_Store", ".directory", "desktop.ini", "*.class", "*.psd", "*.db", "*.sublime-workspace"],
+
+	// enable GPU acceleration 2026c03-2126
+	"hardware_acceleration": "opengl",
+
+
+	// bao font 2026g07-2322 works!
+	// fc-cache -f ; to refresh fontconfig cache from terminal, then quit/reload sublimeText
+	// find exact font name; fc-list | grep -i fontName
+	// verify it doesn't get aliased ; fc-match "fontName"
+	// "font_face": "Atkinson Hyperlegible Mono Light",
+	// "font_face": "Atkinson Hyperlegible Mono",
+	// "font_face": "Atkinson Hyperlegible Mono Medium",
+	// "font_face": "Hack", // 2026g07-2322 works now!
+	// "font_face": "0xProto", // 2026g07-2322 works now!
+}

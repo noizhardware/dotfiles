@@ -1,0 +1,8 @@
+[
+    {
+        "caption": "Open Terminal Here",
+        "command": "open_terminal_here"
+    },
+    { "caption": "Open Terminal Debug", "command": "open_terminal_debug" },
+    { "caption": "Open Terminal Debug2", "command": "open_terminal_debug2" }
+]

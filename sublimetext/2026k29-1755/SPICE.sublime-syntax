@@ -1,0 +1,147 @@
+%YAML 1.2
+---
+# See http://www.sublimetext.com/docs/syntax.html
+file_extensions:
+  - sp
+  - spi
+  - spice
+  - cir
+  - ckt
+  - net
+  - subckt
+  - lib
+scope: source.spice
+
+contexts:
+  main:
+    # Strings begin and end with quotes, and use backslashes as an escape character
+    - match: '"'
+      scope: punctuation.definition.string.begin.spice
+      push: double_quoted_string
+    - match: "'"
+      scope: punctuation.definition.string.begin.spice
+      push: single_quoted_string
+    
+    # Comments begin with a '*' or ';' at start of line and finish at the end of the line
+    - match: '^\s*[\*;]'
+      scope: punctuation.definition.comment.spice
+      push: line_comment
+    
+    # Inline comments with '$' or ';'
+    - match: '[$;]'
+      scope: punctuation.definition.comment.spice
+      push: line_comment
+    
+    # .END statement
+    - match: '(?i)^\s*\.end\b'
+      scope: keyword.control.end.spice
+    
+    # Control directives and analysis commands
+    - match: '(?i)^\s*\.(ac|dc|tran|op|tf|noise|disto|four|fourier|sens|pz|temp|print|plot|probe|width|options?|model|subckt|ends|control|endc|include|lib|param|func|global|save|measure|meas|ic|nodeset|step|data|enddata|title)\b'
+      scope: keyword.control.directive.spice
+    
+    # Component types - each letter prefix with component name
+    # Resistors
+    - match: '(?i)^\s*r\w+'
+      scope: entity.name.function.resistor.spice
+    
+    # Capacitors
+    - match: '(?i)^\s*c\w+'
+      scope: entity.name.function.capacitor.spice
+    
+    # Inductors
+    - match: '(?i)^\s*l\w+'
+      scope: entity.name.function.inductor.spice
+    
+    # Diodes
+    - match: '(?i)^\s*d\w+'
+      scope: entity.name.function.diode.spice
+    
+    # BJT Transistors
+    - match: '(?i)^\s*q\w+'
+      scope: entity.name.function.bjt.spice
+    
+    # MOSFET Transistors
+    - match: '(?i)^\s*m\w+'
+      scope: entity.name.function.mosfet.spice
+    
+    # JFET Transistors
+    - match: '(?i)^\s*j\w+'
+      scope: entity.name.function.jfet.spice
+    
+    # Independent Voltage Sources
+    - match: '(?i)^\s*v\w+'
+      scope: entity.name.function.voltage.spice
+    
+    # Independent Current Sources
+    - match: '(?i)^\s*i\w+'
+      scope: entity.name.function.current.spice
+    
+    # Controlled Sources (VCVS, VCCS, CCVS, CCCS)
+    - match: '(?i)^\s*[efgh]\w+'
+      scope: entity.name.function.controlled.spice
+    
+    # Subcircuit instances
+    - match: '(?i)^\s*x\w+'
+      scope: entity.name.function.subcircuit.spice
+    
+    # Transmission Lines
+    - match: '(?i)^\s*t\w+'
+      scope: entity.name.function.transmission.spice
+    
+    # Switches
+    - match: '(?i)^\s*[sw]\w+'
+      scope: entity.name.function.switch.spice
+    
+    # Behavioral sources
+    - match: '(?i)^\s*b\w+'
+      scope: entity.name.function.behavioral.spice
+    
+    # Coupled inductors
+    - match: '(?i)^\s*k\w+'
+      scope: entity.name.function.coupling.spice
+    
+    # Other component types
+    - match: '(?i)^\s*[onuyz]\w+'
+      scope: entity.name.function.component.spice
+    
+    # Line continuation
+    - match: '^\s*\+'
+      scope: punctuation.separator.continuation.spice
+    
+    # Source functions and keywords
+    - match: '(?i)\b(pulse|sin|exp|pwl|sffm|am|dc|ac|tran|sweep|lin|dec|oct|list|table|poly|value|tc|temp|dtemp|model)\b'
+      scope: keyword.other.function.spice
+    
+    # Special nodes
+    - match: '(?i)\b(gnd|0|vdd|vss|vcc|vee)\b'
+      scope: constant.language.node.spice
+    
+    # Numbers with optional engineering suffixes and scientific notation
+    - match: '\b[+-]?[0-9]*\.?[0-9]+([eE][+-]?[0-9]+)?[TGMKkmunpfa]?(eg|il)?\b'
+      scope: constant.numeric.spice
+    
+    # Parameter assignments
+    - match: '(?i)\b\w+\s*='
+      scope: variable.parameter.spice
+
+  double_quoted_string:
+    - meta_scope: string.quoted.double.spice
+    - match: '\\.'
+      scope: constant.character.escape.spice
+    - match: '"'
+      scope: punctuation.definition.string.end.spice
+      pop: true
+
+  single_quoted_string:
+    - meta_scope: string.quoted.single.spice
+    - match: '\\.'
+      scope: constant.character.escape.spice
+    - match: "'"
+      scope: punctuation.definition.string.end.spice
+      pop: true
+
+  line_comment:
+    - meta_scope: comment.line.spice
+    - match: $
+      pop: true
